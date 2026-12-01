@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bughunter-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-free.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEPLOYMENT_ENV
+        value: production
+      - key: BUGHUNTER_DATA_DIR
+        value: /tmp/bughunter
+      - key: BUGHUNTER_ACCESS_TOKEN
+        generateValue: true
